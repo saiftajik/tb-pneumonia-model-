@@ -56,3 +56,7 @@ models/*.keras
 models/*.h5
 *.keras
 *.h5
+
+# Development files
+.claude/
+google-collab-code/
