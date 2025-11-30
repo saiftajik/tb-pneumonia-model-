@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chest X-Ray Analysis - TB & Pneumonia Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <h1>Chest X-Ray AI Diagnostics</h1>
+            </div>
+            <p class="subtitle">Advanced TB & Pneumonia Detection System</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h2>Upload Chest X-Ray Image</h2>
+                        <p>Drag and drop your X-ray image here, or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <button class="browse-btn" id="browseBtn">Browse Files</button>
+                        <p class="file-info">Supported formats: JPG, PNG, JPEG</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section hidden" id="previewSection">
+                <div class="preview-card">
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="X-ray preview">
+                        <button class="change-image-btn" id="changeImageBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            Change Image
+                        </button>
+                    </div>
+                    <div class="preview-actions">
+                        <button class="analyze-btn" id="analyzeBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                            Analyze X-Ray
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section hidden" id="loadingSection">
+                <div class="loading-card">
+                    <div class="spinner"></div>
+                    <h3>Analyzing X-Ray...</h3>
+                    <p>Our AI is processing your image</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="results-card">
+                    <div class="result-header">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <h2>Analysis Complete</h2>
+                    </div>
+
+                    <div class="diagnosis-container">
+                        <div class="diagnosis-label">Diagnosis</div>
+                        <div class="diagnosis-result" id="diagnosisResult">Normal</div>
+                        <div class="confidence-badge" id="confidenceBadge">95% Confidence</div>
+                    </div>
+
+                    <div class="probabilities-container">
+                        <h3>Detailed Probabilities</h3>
+                        <div class="probability-bars" id="probabilityBars">
+                            <!-- Probability bars will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="secondary-btn" id="analyzeAnotherBtn">Analyze Another Image</button>
+                        <button class="primary-btn" id="downloadReportBtn">Download Report</button>
+                    </div>
+
+                    <div class="disclaimer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <p>This is an AI-assisted diagnostic tool. Always consult with a qualified healthcare professional for final diagnosis and treatment.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section hidden" id="errorSection">
+                <div class="error-card">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <h2>Analysis Failed</h2>
+                    <p id="errorMessage">Something went wrong. Please try again.</p>
+                    <button class="primary-btn" id="retryBtn">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Chest X-Ray AI Diagnostics. For research and educational purposes.</p>
+            <div class="footer-links">
+                <a href="#" id="apiStatusLink">API Status: <span id="apiStatus">Checking...</span></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
