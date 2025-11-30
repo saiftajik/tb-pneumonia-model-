@@ -50,3 +50,9 @@ htmlcov/
 # Environment variables
 .env
 .env.local
+
+# Model files (too large for GitHub)
+models/*.keras
+models/*.h5
+*.keras
+*.h5
